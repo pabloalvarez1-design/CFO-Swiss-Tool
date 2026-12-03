@@ -37,7 +37,8 @@ def build_checklist(period_type: str, results: dict[str, TaskResult] | None = No
        InputSpec("gl", "Movimientos GL de la cuenta bancaria", required=False),
        InputSpec("subledger", "Estado bancario o auxiliar", required=False),
        InputSpec("open_items", "Partidas incurridas no facturadas", required=False),
-       InputSpec("adjustments", "Ajustes de EBITDA", required=False)],
+       InputSpec("adjustments", "Ajustes de EBITDA", required=False),
+       InputSpec("gl_history", "Mayor con meses anteriores (detecta gastos recurrentes faltantes)", required=False)],
       params={"period_type": "Tipo de cierre", "period_end": "Fecha de cierre"})
 def run(trial_balance: pd.DataFrame, period_type: str = "mensual", period_end: str | None = None,
         comparison=None, gl=None, subledger=None, open_items=None, adjustments=None, account=None,
