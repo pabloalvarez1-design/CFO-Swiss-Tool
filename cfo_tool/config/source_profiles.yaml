@@ -1,0 +1,91 @@
+# Perfiles de importación por sistema contable.
+#
+# Cada campo canónico tiene una lista de encabezados equivalentes. Los alias
+# "comunes" se aplican siempre; los de cada sistema se añaden cuando ese
+# sistema se detecta (o se elige manualmente).
+#
+# "firma": encabezados característicos del sistema. El detector elige el
+# perfil con más coincidencias.
+#
+# Para añadir un sistema nuevo, copia un bloque y ajusta alias y firma.
+
+comunes:
+  date: [date, fecha, trans date, transaction date, posting date, entry date, gl date, doc date, document date, invoice date, payment date]
+  account: [account, account number, account no, account no., acct, acct no, "acct #", gl account, g/l account, account code, cuenta, numero de cuenta, account id]
+  account_name: [account name, account description, account title, nombre de cuenta, descripcion de cuenta, gl account name]
+  description: [description, memo, memo/description, line memo, text, descripcion, concepto, narrative, comment, notes]
+  reference: [reference, ref, num, no., number, document number, doc number, doc no, journal entry, je number, check number, invoice number, invoice no, referencia, transaction id, id]
+  debit: [debit, debits, debit amount, debit amt, dr, debe, cargo]
+  credit: [credit, credits, credit amount, credit amt, cr, haber, abono]
+  amount: [amount, net amount, monto, importe, value, total, amount in local currency]
+  balance: [balance, ending balance, closing balance, saldo, net balance, ytd balance]
+  dc_indicator: [debit/credit ind., debit/credit indicator, d/c, dr/cr, s/h]
+  entity: [entity, company, company code, subsidiary, empresa, sociedad, location]
+  project: [project, project id, project number, job, job number, job id, customer:job, wbs element, proyecto, obra, property]
+  counterparty: [name, vendor, customer, vendor name, customer name, payee, proveedor, cliente, entity name]
+  source_type: [type, transaction type, trans type, journal, jrnl, source, source document, document type, tipo]
+  period: [period, periodo, fiscal period, month, mes]
+  budget: [budget, presupuesto, budget amount, original budget, revised budget]
+  actual: [actual, real, actual amount, actual cost]
+  committed: [committed, committed cost, commitments, comprometido, open po]
+  due_date: [due date, vencimiento, fecha de vencimiento]
+  invoice: [invoice, invoice number, invoice no, factura]
+
+sistemas:
+  quickbooks_desktop:
+    nombre: QuickBooks Desktop
+    firma: [type, date, num, name, memo, split, debit, credit, balance]
+    alias:
+      description: [memo]
+      reference: [num]
+      counterparty: [name]
+    # Los reportes de QB Desktop agrupan por cuenta en filas de encabezado
+    # ("6000 · Rent Expense") seguidas de filas "Total ...".
+    cuenta_en_encabezado: true
+  quickbooks_online:
+    nombre: QuickBooks Online
+    firma: [transaction date, transaction type, num, name, memo/description, account full name, split account, amount, balance, distribution account]
+    alias:
+      account: [account full name, distribution account, account full name]
+      date: [transaction date]
+    cuenta_en_encabezado: true
+  netsuite:
+    nombre: NetSuite
+    firma: [account, date, type, document number, name, memo, debit, credit, subsidiary, period]
+    alias:
+      entity: [subsidiary]
+      reference: [document number, transaction number]
+  sage:
+    nombre: Sage (50 / 100 / 300 / Intacct)
+    firma: [account no., account description, trans date, jrnl, trans description, debit amt, credit amt, gl account id, reference]
+    alias:
+      description: [trans description]
+      source_type: [jrnl]
+      account: [gl account id, account id]
+  dynamics_gp:
+    nombre: Microsoft Dynamics GP
+    firma: [account number, account description, trx date, journal entry, source document, debit amount, credit amount, originating master name]
+    alias:
+      date: [trx date]
+      reference: [journal entry]
+      counterparty: [originating master name]
+      source_type: [source document]
+  sap:
+    nombre: SAP (ECC / S/4HANA / Business One)
+    firma: [g/l account, posting date, document number, company code, amount in local currency, debit/credit ind., text, cost center, wbs element, document type]
+    alias:
+      account: [g/l account, g/l acct]
+      description: [text, item text]
+      project: [wbs element, profit center]
+  monday:
+    nombre: Monday.com (tableros de proyectos)
+    firma: [name, status, person, timeline, budget, actual, group, item id]
+    alias:
+      project: [name, item, group]
+      reference: [item id]
+  dataplus:
+    # Supuesto: exportación tabular estándar. Ajustar con un archivo real.
+    nombre: Dataplus
+    firma: [gl account, gl date, journal, job, cost code, debit, credit]
+    alias:
+      project: [job, cost code]

@@ -1,0 +1,22 @@
+# Checklist de cierre. "periodos" indica en qué cierres aplica la tarea.
+# "tarea_auto" vincula la tarea con un módulo que la verifica automáticamente.
+tareas:
+  - {id: C01, area: Efectivo, tarea: Conciliar cuentas bancarias con el GL, periodos: [mensual, trimestral, anual], tarea_auto: reconciliation}
+  - {id: C02, area: Mayor general, tarea: Verificar que el balance de comprobación cuadra y las cuentas están clasificadas, periodos: [mensual, trimestral, anual], tarea_auto: gl_structure}
+  - {id: C03, area: Mayor general, tarea: Revisar saldos contrarios a su naturaleza, periodos: [mensual, trimestral, anual], tarea_auto: gl_structure}
+  - {id: C04, area: Pasivos, tarea: Registrar accruals de gastos incurridos no facturados, periodos: [mensual, trimestral, anual], tarea_auto: accruals}
+  - {id: C05, area: Pasivos, tarea: Reversar accruals del mes anterior, periodos: [mensual, trimestral, anual]}
+  - {id: C06, area: Cuentas por cobrar, tarea: Conciliar auxiliar de AR con el GL y revisar cash no aplicado, periodos: [mensual, trimestral, anual]}
+  - {id: C07, area: Cuentas por pagar, tarea: Conciliar auxiliar de AP con el GL, periodos: [mensual, trimestral, anual]}
+  - {id: C08, area: Activos fijos, tarea: Registrar depreciación y revisar adiciones a capitalizar (ASC 360), periodos: [mensual, trimestral, anual]}
+  - {id: C09, area: Proyectos, tarea: Conciliar ledger de proyectos con el GL (CIP), periodos: [mensual, trimestral, anual]}
+  - {id: C10, area: Prepagos, tarea: Amortizar gastos pagados por anticipado, periodos: [mensual, trimestral, anual]}
+  - {id: C11, area: Reportes, tarea: Calcular EBITDA y EBITDA ajustado, periodos: [mensual, trimestral, anual], tarea_auto: ebitda}
+  - {id: C12, area: Reportes, tarea: Analizar varianzas contra presupuesto y periodo anterior, periodos: [mensual, trimestral, anual], tarea_auto: variance}
+  - {id: C13, area: Deuda, tarea: Conciliar préstamos e intereses con estados del banco y revisar covenants, periodos: [trimestral, anual]}
+  - {id: C14, area: Impuestos, tarea: Revisar provisión de impuestos (ASC 740), periodos: [trimestral, anual]}
+  - {id: C15, area: Activos, tarea: Evaluar deterioro de activos de larga vida (ASC 360), periodos: [anual]}
+  - {id: C16, area: Arrendamientos, tarea: Actualizar activos por derecho de uso y pasivos (ASC 842), periodos: [trimestral, anual]}
+  - {id: C17, area: Ingresos, tarea: Revisar reconocimiento de ingresos y contratos (ASC 606), periodos: [trimestral, anual]}
+  - {id: C18, area: Cierre anual, tarea: Cerrar cuentas de resultados contra utilidades retenidas, periodos: [anual]}
+  - {id: C19, area: Cierre anual, tarea: Preparar schedules de soporte para auditoría, periodos: [anual]}

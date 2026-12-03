@@ -1,0 +1,72 @@
+# Reglas contables (US GAAP) y políticas de la empresa.
+# Todo es editable: cambia umbrales, rangos de cuentas y palabras clave
+# sin tocar el código.
+
+norma: US GAAP
+
+# Clasificación por rango de número de cuenta (plan de cuentas típico de EE. UU.).
+# Se aplica primero; las palabras clave de abajo refinan la categoría.
+rangos_de_cuentas:
+  - {desde: 1000, hasta: 1999, categoria: asset}
+  - {desde: 2000, hasta: 2999, categoria: liability}
+  - {desde: 3000, hasta: 3999, categoria: equity}
+  - {desde: 4000, hasta: 4999, categoria: revenue}
+  - {desde: 5000, hasta: 5999, categoria: cogs}
+  - {desde: 6000, hasta: 7999, categoria: opex}
+  - {desde: 8000, hasta: 8999, categoria: other_income_expense}
+  - {desde: 9000, hasta: 9999, categoria: income_tax}
+
+# Palabras clave en el nombre de la cuenta (minúsculas). Tienen prioridad
+# sobre el rango, en el orden listado.
+palabras_clave:
+  - {categoria: contra_asset, claves: [accumulated depreciation, accumulated amortization, allowance for doubtful, depreciacion acumulada]}
+  - {categoria: depreciation_amortization, claves: [depreciation expense, amortization expense, depreciation, amortization, depreciacion, amortizacion]}
+  - {categoria: interest_expense, claves: [interest expense, gasto por intereses, mortgage interest, loan interest]}
+  - {categoria: interest_income, claves: [interest income, ingreso por intereses]}
+  - {categoria: income_tax, claves: [income tax expense, income taxes, provision for income tax, impuesto sobre la renta]}
+  - {categoria: other_income, claves: [gain on sale, other income, otros ingresos]}
+  - {categoria: other_expense, claves: [loss on sale, other expense, otros gastos]}
+
+# Saldo normal por categoría (debit / credit) y estado financiero donde aparece.
+categorias:
+  asset: {saldo_normal: debit, estado: balance}
+  contra_asset: {saldo_normal: credit, estado: balance}
+  liability: {saldo_normal: credit, estado: balance}
+  equity: {saldo_normal: credit, estado: balance}
+  revenue: {saldo_normal: credit, estado: resultados}
+  cogs: {saldo_normal: debit, estado: resultados}
+  opex: {saldo_normal: debit, estado: resultados}
+  depreciation_amortization: {saldo_normal: debit, estado: resultados}
+  interest_expense: {saldo_normal: debit, estado: resultados}
+  interest_income: {saldo_normal: credit, estado: resultados}
+  other_income: {saldo_normal: credit, estado: resultados}
+  other_expense: {saldo_normal: debit, estado: resultados}
+  other_income_expense: {saldo_normal: debit, estado: resultados}
+  income_tax: {saldo_normal: debit, estado: resultados}
+
+# Tolerancias
+tolerancias:
+  cuadre: 0.01              # diferencia máxima aceptada entre débitos y créditos
+  conciliacion: 0.01        # diferencia máxima por partida conciliada
+  dias_conciliacion: 5      # ventana de fechas para emparejar por monto
+
+# Umbrales de varianza: se marca si supera AMBOS (monto y porcentaje)
+varianzas:
+  monto_minimo: 5000
+  porcentaje_minimo: 0.10
+
+# Asientos de ajuste (accruals)
+accruals:
+  cuenta_pasivo_devengado: "2100"
+  nombre_pasivo_devengado: Accrued Liabilities
+  meses_historia_recurrentes: 3   # meses con gasto para considerarlo recurrente
+  reversar_siguiente_mes: true
+
+# Política de capitalización (ASC 360). Se usa en la fase de activos.
+capitalizacion:
+  umbral: 5000
+  vida_util_anios_por_defecto: 5
+
+# EBITDA: ajustes permitidos para EBITDA ajustado
+ebitda:
+  categorias_de_ajuste: [one-time, non-cash, owner, restructuring, transaction, other]

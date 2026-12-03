@@ -1,0 +1,8 @@
+Account,Date,Reference,Memo,Amount
+1010,2026-11-01,DEP-1101,Rent deposits,205000
+1010,2026-11-03,CHK-5521,ABC Plumbing,-18400
+1010,2026-11-05,CHK-5522,City Utilities,-14300
+1010,2026-11-10,ACH-778,Mortgage payment,-96700
+1010,2026-11-15,DEP-1115,Rent deposits,207500
+1010,2026-11-28,CHK-5530,Smith Architects,-22000
+1010,2026-11-30,DEP-1130,Tenant reimbursements,38200

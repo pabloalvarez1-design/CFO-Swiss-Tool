@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cfo-swiss-tool"
+version = "0.1.0"
+description = "Asistente de contabilidad y finanzas para CFO (US GAAP)"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.1", "openpyxl>=3.1", "PyYAML>=6.0"]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.35"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+cfo-tool = "cfo_tool.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cfo_tool*"]
+
+[tool.setuptools.package-data]
+cfo_tool = ["config/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
