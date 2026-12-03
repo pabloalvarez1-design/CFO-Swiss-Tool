@@ -44,7 +44,7 @@ for n, inp in enumerate(spec.inputs):
                 st.write("Columnas reconocidas:", imp.column_map)
                 for w in imp.warnings:
                     st.warning(w)
-                st.dataframe(imp.data.head(50), use_container_width=True)
+                st.dataframe(imp.data.head(50), width="stretch")
 
 params: dict = {}
 if spec.params:
@@ -83,14 +83,14 @@ if res is not None and res.task == key:
     f = res.findings_frame()
     if len(f):
         st.markdown(f"#### Hallazgos ({len(f)})")
-        st.dataframe(f, use_container_width=True, hide_index=True)
+        st.dataframe(f, width="stretch", hide_index=True)
     if res.journal_entries is not None and len(res.journal_entries):
         st.markdown("#### Asientos propuestos")
-        st.dataframe(res.journal_entries, use_container_width=True, hide_index=True)
+        st.dataframe(res.journal_entries, width="stretch", hide_index=True)
     for name, df in res.tables.items():
         if df is None or not len(df) or df is res.journal_entries:
             continue
         with st.expander(name):
-            st.dataframe(df, use_container_width=True, hide_index=True)
+            st.dataframe(df, width="stretch", hide_index=True)
     st.download_button("Descargar reporte Excel", data=excel.write(res), file_name=f"{key}.xlsx",
                        mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")

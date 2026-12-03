@@ -6,6 +6,10 @@ propuestos y una explicación en lenguaje claro.
 
 ## Instalación y uso
 
+**Windows, la forma fácil:** instala Python 3.10+ (marcando "Add python.exe to PATH") y haz doble clic en `iniciar_app.bat`. La primera vez instala lo necesario; luego abre la app en el navegador. La ventana negra debe quedar abierta mientras usas la app.
+
+Manual:
+
 ```bash
 pip install -r requirements.txt
 streamlit run app.py          # app web local en http://localhost:8501

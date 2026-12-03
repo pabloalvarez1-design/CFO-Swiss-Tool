@@ -18,6 +18,11 @@ from cfo_tool.reports import excel
 def main(argv=None) -> int:
     import cfo_tool.modules  # noqa: F401
 
+    # Consolas de Windows (cp1252) no soportan todos los caracteres: forzar UTF-8
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+
     ap = argparse.ArgumentParser(prog="cfo_tool")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("list", help="Lista las tareas disponibles")
