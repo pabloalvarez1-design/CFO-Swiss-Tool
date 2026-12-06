@@ -16,7 +16,8 @@ if not exist "%PY%" (
 echo.
 echo Abriendo CFO Swiss Tool en http://localhost:8501 ...
 echo (No cierres esta ventana mientras uses la app)
-"%PY%" -m streamlit run app.py --server.port 8501 --browser.gatherUsageStats false
+start "" /b powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep 5; Start-Process 'http://localhost:8501'"
+"%PY%" -m streamlit run app.py --server.headless true --server.port 8501 --browser.gatherUsageStats false
 echo.
 echo La app se detuvo. Si hubo un error, aparece arriba.
 pause
