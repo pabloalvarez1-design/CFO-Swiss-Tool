@@ -1,0 +1,28 @@
+Account,Account Name,Debit,Credit
+1010,Operating Cash,667330,0
+1200,Accounts Receivable,186400,0
+1300,Prepaid Insurance,58800,0
+1500,Land,4200000,0
+1510,Buildings,12960000,0
+1520,Construction in Progress,1845300,0
+1590,Accumulated Depreciation - Buildings,0,2376000
+2000,Accounts Payable,0,312450
+2300,Tenant Security Deposits,0,164000
+2500,Mortgage Payable,0,9870000
+3000,Members' Equity,0,5000000
+3900,Retained Earnings,0,2150000
+4000,Rental Income,0,398000
+4100,Tenant Reimbursements,0,36900
+4200,Development Fee Income,0,0
+5000,Property Operating Costs,91200,0
+5100,Repairs and Maintenance,22400,0
+6000,Salaries and Wages,86500,0
+6100,Office Rent,12000,0
+6200,Professional Fees,11200,0
+6300,Insurance Expense,9800,0
+6400,Utilities,12100,0
+6500,Property Management Fees,19900,0
+6800,Depreciation Expense,52500,0
+8000,Interest Income,0,980
+8100,Interest Expense,61900,0
+9000,Income Tax Expense,11000,0

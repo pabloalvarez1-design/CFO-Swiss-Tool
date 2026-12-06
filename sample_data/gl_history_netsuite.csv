@@ -1,0 +1,31 @@
+Account,Account Name,Date,Type,Document Number,Name,Memo,Debit,Credit,Subsidiary
+6100,Office Rent,2026-08-15,Bill,B086100,Vendor Co,Monthly charge,12000,,Example Development LLC
+2000,Accounts Payable,2026-08-15,Bill,B086100,Vendor Co,Monthly charge,,12000,Example Development LLC
+6400,Utilities,2026-08-15,Bill,B086400,Vendor Co,Monthly charge,13000,,Example Development LLC
+2000,Accounts Payable,2026-08-15,Bill,B086400,Vendor Co,Monthly charge,,13000,Example Development LLC
+6200,Professional Fees,2026-08-15,Bill,B086200,Vendor Co,Monthly charge,11500,,Example Development LLC
+2000,Accounts Payable,2026-08-15,Bill,B086200,Vendor Co,Monthly charge,,11500,Example Development LLC
+6300,Insurance Expense,2026-08-15,Bill,B086300,Vendor Co,Monthly charge,9800,,Example Development LLC
+2000,Accounts Payable,2026-08-15,Bill,B086300,Vendor Co,Monthly charge,,9800,Example Development LLC
+6100,Office Rent,2026-09-15,Bill,B096100,Vendor Co,Monthly charge,12000,,Example Development LLC
+2000,Accounts Payable,2026-09-15,Bill,B096100,Vendor Co,Monthly charge,,12000,Example Development LLC
+6400,Utilities,2026-09-15,Bill,B096400,Vendor Co,Monthly charge,13300,,Example Development LLC
+2000,Accounts Payable,2026-09-15,Bill,B096400,Vendor Co,Monthly charge,,13300,Example Development LLC
+6200,Professional Fees,2026-09-15,Bill,B096200,Vendor Co,Monthly charge,11500,,Example Development LLC
+2000,Accounts Payable,2026-09-15,Bill,B096200,Vendor Co,Monthly charge,,11500,Example Development LLC
+6300,Insurance Expense,2026-09-15,Bill,B096300,Vendor Co,Monthly charge,9800,,Example Development LLC
+2000,Accounts Payable,2026-09-15,Bill,B096300,Vendor Co,Monthly charge,,9800,Example Development LLC
+6100,Office Rent,2026-10-15,Bill,B106100,Vendor Co,Monthly charge,12000,,Example Development LLC
+2000,Accounts Payable,2026-10-15,Bill,B106100,Vendor Co,Monthly charge,,12000,Example Development LLC
+6400,Utilities,2026-10-15,Bill,B106400,Vendor Co,Monthly charge,13600,,Example Development LLC
+2000,Accounts Payable,2026-10-15,Bill,B106400,Vendor Co,Monthly charge,,13600,Example Development LLC
+6200,Professional Fees,2026-10-15,Bill,B106200,Vendor Co,Monthly charge,11500,,Example Development LLC
+2000,Accounts Payable,2026-10-15,Bill,B106200,Vendor Co,Monthly charge,,11500,Example Development LLC
+6300,Insurance Expense,2026-10-15,Bill,B106300,Vendor Co,Monthly charge,9800,,Example Development LLC
+2000,Accounts Payable,2026-10-15,Bill,B106300,Vendor Co,Monthly charge,,9800,Example Development LLC
+6100,Office Rent,2026-11-15,Bill,B116100,Vendor Co,Monthly charge,12000,,Example Development LLC
+2000,Accounts Payable,2026-11-15,Bill,B116100,Vendor Co,Monthly charge,,12000,Example Development LLC
+6400,Utilities,2026-11-15,Bill,B116400,Vendor Co,Monthly charge,13900,,Example Development LLC
+2000,Accounts Payable,2026-11-15,Bill,B116400,Vendor Co,Monthly charge,,13900,Example Development LLC
+6300,Insurance Expense,2026-11-15,Bill,B116300,Vendor Co,Monthly charge,9800,,Example Development LLC
+2000,Accounts Payable,2026-11-15,Bill,B116300,Vendor Co,Monthly charge,,9800,Example Development LLC

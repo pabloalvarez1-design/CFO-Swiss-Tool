@@ -1,0 +1,12 @@
+Example Development LLC
+General Ledger
+As of November 30, 2026
+,Type,Date,Num,Name,Memo,Split,Debit,Credit,Balance
+6100 · Office Rent,,,,,,,,,
+,Bill,11/01/2026,R-11,Landlord LLC,November rent,2000 · Accounts Payable,"12,000.00",,"12,000.00"
+Total 6100 · Office Rent,,,,,,,"12,000.00",0.00,"12,000.00"
+6400 · Utilities,,,,,,,,,
+,Bill,11/05/2026,U-77,City Utilities,Water & power,2000 · Accounts Payable,"14,300.00",,"14,300.00"
+,Credit,11/20/2026,U-78,City Utilities,Refund,2000 · Accounts Payable,,500.00,"13,800.00"
+Total 6400 · Utilities,,,,,,,"14,300.00",500.00,"13,800.00"
+TOTAL,,,,,,,"26,300.00",500.00,
