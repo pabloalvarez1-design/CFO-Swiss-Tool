@@ -1,10 +1,22 @@
 @echo off
 REM Doble clic para abrir CFO Swiss Tool en el navegador.
+REM Deja esta ventana abierta mientras usas la app; cerrarla apaga la app.
 cd /d "%~dp0"
-if not exist ".venv\Scripts\python.exe" (
-  echo Primera vez: instalando dependencias...
-  python -m venv .venv
-  ".venv\Scripts\python.exe" -m pip install -r requirements.txt
+set "PY=.venv\Scripts\python.exe"
+if exist "%PY%" goto run
+echo Primera vez: creando entorno e instalando dependencias...
+where py >nul 2>nul && (py -3 -m venv .venv) || (python -m venv .venv)
+if not exist "%PY%" (
+  echo ERROR: no se encontro Python. Instala Python 3.10+ desde python.org marcando "Add python.exe to PATH".
+  pause
+  exit /b 1
 )
-".venv\Scripts\python.exe" -m streamlit run app.py
+"%PY%" -m pip install -r requirements.txt
+:run
+echo.
+echo Abriendo CFO Swiss Tool en http://localhost:8501 ...
+echo (No cierres esta ventana mientras uses la app)
+"%PY%" -m streamlit run app.py --server.port 8501 --browser.gatherUsageStats false
+echo.
+echo La app se detuvo. Si hubo un error, aparece arriba.
 pause
