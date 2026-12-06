@@ -13,6 +13,8 @@ if not exist "%PY%" (
 )
 "%PY%" -m pip install -r requirements.txt
 :run
+REM Instala dependencias nuevas si las hay (no hace nada si ya estan)
+"%PY%" -m pip install -q -r requirements.txt >nul 2>nul
 echo.
 echo Abriendo CFO Swiss Tool en http://localhost:8501 ...
 echo (No cierres esta ventana mientras uses la app)

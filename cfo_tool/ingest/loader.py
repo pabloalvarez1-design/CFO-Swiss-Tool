@@ -66,6 +66,9 @@ def read_raw(source: Any, filename: str | None = None, sheet: str | int | None =
     ext = Path(name).suffix.lower()
     if isinstance(source, bytes):
         source = io.BytesIO(source)
+    if ext == ".pdf":
+        from cfo_tool.ingest.pdf import read_pdf
+        return read_pdf(source)
     if ext in {".xlsx", ".xlsm", ".xls"}:
         return pd.read_excel(source, sheet_name=sheet, header=None, dtype=object)
     # CSV / TXT: detectar separador
@@ -218,6 +221,9 @@ def normalize(raw: pd.DataFrame, system: str = "auto", header_row: int | None = 
     body = raw.iloc[header_row + 1:].reset_index(drop=True)
     body.columns = [h if h else f"_col{i}" for i, h in enumerate(headers)]
     body = body.dropna(how="all")
+    hdr_norm = [_norm(h) for h in headers if h]
+    repeated = body.apply(lambda r: [_norm(c) for c in r.tolist() if pd.notna(c) and str(c).strip()] == hdr_norm, axis=1)
+    body = body[~repeated]
 
     column_map: dict[str, str] = {}
     used: set[str] = set()

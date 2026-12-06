@@ -1,7 +1,7 @@
 # CFO Swiss Tool
 
 Asistente de contabilidad y finanzas para el CFO. Importa exportaciones de cualquier sistema contable
-(Excel/CSV), aplica reglas US GAAP configurables y produce reportes en Excel con hallazgos, asientos
+(Excel, CSV o PDF), aplica reglas US GAAP configurables y produce reportes en Excel con hallazgos, asientos
 propuestos y una explicación en lenguaje claro.
 
 ## Instalación y uso
@@ -65,6 +65,8 @@ traiga títulos arriba.
 | Monday.com | Tableros de proyectos (presupuesto, real) |
 | Dataplus | Perfil provisional: hay que validarlo con un archivo real |
 | Cualquier otro | Coincidencia genérica de encabezados (inglés y español) |
+
+**PDF:** también se aceptan reportes en PDF con texto (balances, mayores, estados bancarios, reportes de QuickBooks), con o sin bordes y en varias páginas. Los PDF escaneados (solo imagen) se rechazan con un aviso: expórtalos con texto o pásalos por un OCR.
 
 Montos como `$(1,234.50)`, `1234.50-` o `500 CR` se interpretan correctamente.
 Para añadir un sistema, agrega un bloque en `source_profiles.yaml`.

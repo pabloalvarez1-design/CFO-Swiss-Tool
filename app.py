@@ -31,7 +31,7 @@ inputs: dict[str, pd.DataFrame] = {}
 cols = st.columns(2)
 for n, inp in enumerate(spec.inputs):
     with cols[n % 2]:
-        f = st.file_uploader(f"{inp.label}{'' if inp.required else ' (opcional)'}", type=["csv", "xlsx", "xls", "txt"],
+        f = st.file_uploader(f"{inp.label}{'' if inp.required else ' (opcional)'}", type=["csv", "xlsx", "xls", "txt", "pdf"],
                              key=f"{key}-{inp.key}", help=inp.help or None)
         if f is not None:
             try:

@@ -107,3 +107,85 @@ sap = pd.DataFrame([("1000", "610000", "2026-11-01", "5100000123", "Office rent"
                             "Amount in Local Currency", "Debit/Credit Ind.", "Document Type"])
 sap.to_excel(OUT / "sap_gl_export.xlsx", index=False)
 print(f"Datos de ejemplo en {OUT}")
+
+
+# ----------------------------------------------------------------- PDFs de ejemplo
+def make_pdfs():
+    from reportlab.lib import colors
+    from reportlab.lib.pagesizes import letter
+    from reportlab.lib.styles import getSampleStyleSheet
+    from reportlab.pdfgen import canvas
+    from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+
+    # 1) Balance de comprobación con cuadrícula, repartido en 2 páginas (encabezado repetido)
+    tb_df = pd.read_csv(OUT / "trial_balance_2026_11.csv", dtype=str)
+    rows = [list(tb_df.columns)] + [[r[0], r[1], f"{float(r[2]):,.2f}", f"{float(r[3]):,.2f}"] for r in tb_df.values]
+    doc = SimpleDocTemplate(str(OUT / "trial_balance_2026_11.pdf"), pagesize=letter)
+    style = TableStyle([("GRID", (0, 0), (-1, -1), 0.5, colors.grey),
+                        ("BACKGROUND", (0, 0), (-1, 0), colors.lightgrey), ("ALIGN", (2, 0), (-1, -1), "RIGHT")])
+    ss = getSampleStyleSheet()
+    half = 15
+    story = [Paragraph("Example Development LLC", ss["Title"]), Paragraph("Trial Balance as of November 30, 2026", ss["Normal"]),
+             Spacer(1, 12), Table(rows[: half + 1], style=style)]
+    from reportlab.platypus import PageBreak
+    story += [PageBreak(), Table([rows[0]] + rows[half + 1:], style=style)]
+    doc.build(story)
+
+    # 2) Estado bancario sin bordes (texto en columnas)
+    c = canvas.Canvas(str(OUT / "bank_statement_2026_11.pdf"), pagesize=letter)
+    c.setFont("Helvetica-Bold", 13)
+    c.drawString(50, 740, "First National Bank - Account Statement")
+    c.setFont("Helvetica", 10)
+    c.drawString(50, 722, "Account ****4821   Period: 11/01/2026 - 11/30/2026")
+    y = 690
+    cols = [50, 140, 250, 470]
+    c.setFont("Helvetica-Bold", 10)
+    for x, h in zip(cols, ["Date", "Reference", "Description", "Amount"]):
+        c.drawString(x, y, h)
+    c.setFont("Helvetica", 10)
+    for d, ref, desc, amt in bank:
+        y -= 18
+        c.drawString(cols[0], y, pd.Timestamp(d).strftime("%m/%d/%Y"))
+        if ref:
+            c.drawString(cols[1], y, ref)
+        c.drawString(cols[2], y, desc)
+        txt = f"{abs(amt):,.2f}" if amt >= 0 else f"({abs(amt):,.2f})"
+        c.drawRightString(540, y, txt)
+    c.save()
+
+    # 3) Mayor tipo QuickBooks Desktop: cuentas como filas de sección, sin bordes
+    c = canvas.Canvas(str(OUT / "quickbooks_desktop_gl.pdf"), pagesize=letter)
+    c.setFont("Helvetica-Bold", 12)
+    c.drawString(40, 750, "Example Development LLC - General Ledger - As of November 30, 2026")
+    xs = {"Type": 60, "Date": 110, "Num": 175, "Name": 215, "Memo": 310, "Debit": 470, "Credit": 540}
+    y = 720
+    c.setFont("Helvetica-Bold", 9)
+    for h, x in xs.items():
+        (c.drawRightString if h in ("Debit", "Credit") else c.drawString)(x, y, h)
+    c.setFont("Helvetica", 9)
+    lines = [("6100 · Office Rent", None), (None, ("Bill", "11/01/2026", "R-11", "Landlord LLC", "November rent", "12,000.00", "")),
+             ("Total 6100 · Office Rent", ("", "", "", "", "", "12,000.00", "0.00")),
+             ("6400 · Utilities", None), (None, ("Bill", "11/05/2026", "U-77", "City Utilities", "Water & power", "14,300.00", "")),
+             (None, ("Credit", "11/20/2026", "U-78", "City Utilities", "Refund", "", "500.00")),
+             ("Total 6400 · Utilities", ("", "", "", "", "", "14,300.00", "500.00"))]
+    for label, vals in lines:
+        y -= 15
+        if label:
+            c.drawString(20, y, label)
+        if vals:
+            for (h, x), v in zip(xs.items(), vals):
+                if v:
+                    (c.drawRightString if h in ("Debit", "Credit") else c.drawString)(x, y, v)
+    c.save()
+
+    # 4) PDF "escaneado": solo una imagen, sin texto
+    from reportlab.lib.utils import ImageReader
+    from PIL import Image
+    img = Image.new("RGB", (400, 200), "white")
+    c = canvas.Canvas(str(OUT / "scanned_example.pdf"), pagesize=letter)
+    c.drawImage(ImageReader(img), 50, 500, 400, 200)
+    c.save()
+
+
+make_pdfs()
+print("PDFs de ejemplo creados")
